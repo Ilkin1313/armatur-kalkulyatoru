@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Armatur Kalkulyatoru</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#0f172a;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.card{background:#fff;padding:24px;border-radius:16px;width:380px}
+input,select,button{width:100%;padding:10px;margin-top:10px}
+button{background:#2563eb;color:#fff;border:0}
+#r{display:none;background:#eef;padding:12px;margin-top:15px}
+</style></head>
+<body><div class="card"><h2>Armatur Çəki Kalkulyatoru</h2>
+<select id="d"><option value="6">6 mm</option><option value="8">8 mm</option><option value="10">10 mm</option><option value="12">12 mm</option><option value="14">14 mm</option><option value="16" selected>16 mm</option><option value="18">18 mm</option><option value="20">20 mm</option><option value="22">22 mm</option><option value="25">25 mm</option><option value="28">28 mm</option><option value="32">32 mm</option><option value="36">36 mm</option><option value="40">40 mm</option></select>
+<input id="l" type="number" placeholder="Uzunluq (m)">
+<button onclick="c()">Hesabla</button>
+<div id="r"><p>1 m: <span id="kgm"></span> kg</p><p>Cəmi: <span id="kg"></span> kg</p><p>Cəmi: <span id="ton"></span> ton</p></div>
+<p style="font-size:12px;color:#666">Developed by İlkin Əlizadə</p></div>
+<script>
+function c(){let d=+document.getElementById('d').value,L=+document.getElementById('l').value;
+if(L<=0){alert('Düzgün uzunluq daxil edin');return;}
+let k=(d*d)/162.2,t=k*L;
+kgm.textContent=k.toFixed(3);kg.textContent=t.toFixed(2);ton.textContent=(t/1000).toFixed(3);
+r.style.display='block';}
+</script></body></html>
